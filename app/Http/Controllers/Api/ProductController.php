@@ -28,4 +28,32 @@ class ProductController extends Controller
 
         return response()->json($product, 201);
     }
+
+    public function lowStock()
+{
+    $products = \App\Models\Product::where('stock', '<=', 2)->get();
+
+    if ($products->isEmpty()) {
+        return response()->json([
+            'message' => 'No low stock products',
+            'products' => []
+        ]);
+    }
+
+    $data = [];
+
+    foreach ($products as $product) {
+        $data[] = [
+            'id' => $product->id,
+            'name' => $product->name,
+            'stock' => $product->stock,
+            'price' => $product->price
+        ];
+    }
+
+    return response()->json([
+        'message' => 'Low stock products retrieved',
+        'products' => $data
+    ]);
+}
 }
