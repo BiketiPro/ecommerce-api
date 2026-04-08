@@ -1,89 +1,77 @@
-🛒 E-Commerce API (Laravel)
+🛒 E-commerce API (Laravel)
+📌 Overview
 
-A fully functional RESTful e-commerce backend built with Laravel.
-This project implements real-world e-commerce logic including authentication, product management, cart system, and order checkout.
+This is a RESTful e-commerce backend API built with Laravel.
+It supports user authentication, product management, cart functionality, order processing, and admin features.
 
 🚀 Features
 🔐 Authentication
 User registration & login
-Token-based authentication using Laravel Sanctum
-📦 Product Management
-Create, update, delete products
-Categories support
+Token-based authentication (Sanctum)
+Logout functionality
+🛍️ Products & Categories
+CRUD for products
+Product categories
 Stock management
-
 🛒 Cart System
-User-based cart
-Add/remove items
-Quantity updates
-Stock validation
+Add to cart
+View cart
+Remove items
 Cart total calculation
-
-🧾 Checkout System
-Convert cart to order
+📦 Orders
+Create order from cart
 Store order items
-Deduct product stock
-Clear cart after checkout
-
-🧱 Tech Stack
-Laravel 13
-PHP 8.3
-SQLite (can be switched to MySQL)
-Laravel Sanctum (API authentication)
-
-⚙️ Installation
-git clone https://github.com/BiketiPro/ecommerce-api.git
-cd ecommerce-api
-composer install
-cp .env.example .env
-php artisan key:generate
-🗄️ Database Setup
-php artisan migrate
-
-(Optional: seed data)
-
-▶️ Run Server
-php artisan serve
-🔑 API Authentication
-
-Use Bearer Token in headers:
-
-Authorization: Bearer YOUR_TOKEN
-Accept: application/json
-📌 Main API Endpoints
-
+Order history (user-specific)
+Single order view
+👨‍💼 Admin Features
+View all orders
+Update order status (pending, paid, shipped, delivered)
+Role-based access control (admin middleware)
+📊 Dashboard
+Total orders
+Total revenue
+Order status breakdown
+📦 Inventory Management
+Automatic stock reduction after checkout
+Low stock alerts for admin
+💳 Payments
+M-Pesa STK Push integration (in progress)
+⚙️ Tech Stack
+Laravel
+SQLite (development)
+Sanctum (authentication)
+REST API
+📡 API Endpoints (Sample)
 Auth
 POST /api/register
 POST /api/login
 POST /api/logout
-
-Categories & Products
-/api/categories
-/api/products
-
+Products
+GET /api/products
+POST /api/products
 Cart
-POST /api/cart/add
 GET /api/cart
-DELETE /api/cart/item/{id}
+POST /api/cart/add
+Orders
+GET /api/orders
+GET /api/orders/{id}
+Admin
+GET /api/admin/orders
+POST /api/orders/{id}/status
+GET /api/admin/dashboard
+GET /api/admin/low-stock
+🔐 Admin Access
 
-Checkout
-POST /api/checkout
+To make a user admin:
 
-🧪 Example Flow
-
-Register/Login
-Create category & product
-Add product to cart
-View cart
-Checkout → creates order
-
-📈 Future Improvements
-
-Order history endpoint
-Payment integration (M-Pesa)
-Order status tracking
-Admin dashboard
-Product image uploads
+php artisan tinker
+$user = App\Models\User::find(4);
+$user->is_admin = true;
+$user->save();
+📌 Future Improvements
+Complete M-Pesa integration
+Email/SMS notifications
+Frontend (React/Vue)
+Advanced analytics
 👨‍💻 Author
-
-Developed by [Teddy Biketi]
+Teddy Biketi
